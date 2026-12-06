@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta_title">CasaIrlanda | Real Property Sale Prices in Ireland</title>
+    <meta name="description" data-i18n="meta_desc" content="Check the official residential sales history from Ireland's Property Price Register. Discover what properties on your street actually sold for. Official Irish government data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" aria-label="Home">
+                <div class="logo-mark">🏠</div>
+                <div class="logo-text">
+                    <span class="logo-name">CasaIrlanda</span>
+                    <span class="logo-tag" data-i18n="logo_tag">Real Price</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#busca" class="nav-link" data-i18n="nav_search">Search</a>
+                <a href="#como-funciona" class="nav-link" data-i18n="nav_how">How it works</a>
+                <a href="#confianca" class="nav-link" data-i18n="nav_trust">Why trust us</a>
+                <a href="#relatorio" class="nav-btn btn btn-primary" data-i18n="nav_report">Report - €9.90</a>
+            </div>
+            <button class="nav-mobile" id="nav-mobile" aria-label="Open menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge" data-i18n="hero_badge">Official Property Price Register (PSRA) data</div>
+                <h1 class="hero-title" data-i18n-html="hero_title">
+                    What's the <strong>real price</strong> <br>of that property?
+                </h1>
+                <p class="hero-sub" data-i18n="hero_sub">
+                    Check the official residential sales history in Ireland since 2010. No signup, no surprises. Government data, presented with clarity.
+                </p>
+                <div class="hero-search">
+                    <div class="search-wrapper">
+                        <div class="search-icon">🔍</div>
+                        <input type="text" id="busca-input" placeholder="Address, city or Eircode (e.g., D24Y161)" autocomplete="off" data-i18n-placeholder="search_placeholder">
+                        <button id="busca-btn" class="btn btn-primary btn-search" data-i18n="search_btn">Search price</button>
+                    </div>
+                    <div class="search-hints">
+                        <span class="hint-chip" data-term="D24Y161">D24Y161</span>
+                        <span class="hint-chip" data-term="Dublin 24">Dublin 24</span>
+                        <span class="hint-chip" data-term="Ballycullen">Ballycullen</span>
+                        <span class="hint-chip" data-term="Galway">Galway</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stat-card stat-card-1">
+                    <div class="stat-number">810.000+</div>
+                    <div class="stat-label" data-i18n="stat_sales">sales recorded</div>
+                </div>
+                <div class="stat-card stat-card-2">
+                    <div class="stat-number">2010</div>
+                    <div class="stat-label" data-i18n="stat_since">data since</div>
+                </div>
+                <div class="stat-card stat-card-3">
+                    <div class="stat-number">26</div>
+                    <div class="stat-label" data-i18n="stat_counties">counties</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust / Social Proof -->
+    <section class="confianca" id="confianca">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="trust_title">Why thousands trust official data</h2>
+                <p class="section-sub" data-i18n="trust_sub">The Property Price Register is maintained by the Irish government (PSRA). Every recorded sale is a fact, not an estimate.</p>
+            </div>
+            <div class="confianca-grid">
+                <div class="conf-card">
+                    <div class="conf-icon">🏛️</div>
+                    <h3 data-i18n="trust_official_title">Official source</h3>
+                    <p data-i18n="trust_official_desc">Data direct from Ireland's Property Price Register. No middlemen, no agent bias.</p>
+                </div>
+                <div class="conf-card">
+                    <div class="conf-icon">📊</div>
+                    <h3 data-i18n="trust_history_title">Complete history</h3>
+                    <p data-i18n="trust_history_desc">Over 810,000 residential sales recorded since 2010, across all 26 counties.</p>
+                </div>
+                <div class="conf-card">
+                    <div class="conf-icon">🇮🇪</div>
+                    <h3 data-i18n="trust_ireland_title">Ireland focused</h3>
+                    <p data-i18n="trust_ireland_desc">Specific data for the Irish property market, not generic European data.</p>
+                </div>
+                <div class="conf-card">
+                    <div class="conf-icon">🔒</div>
+                    <h3 data-i18n="trust_nosignup_title">No signup required</h3>
+                    <p data-i18n="trust_nosignup_desc">Search freely. We don't require email, phone, or card to see prices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="como-funciona" id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="how_title">How it works in 30 seconds</h2>
+                <p class="section-sub" data-i18n="how_sub">From address to real value, no complications.</p>
+            </div>
+            <div class="passos">
+                <div class="passo">
+                    <div class="passo-badge">01</div>
+                    <h3 data-i18n="step1_title">Search the address</h3>
+                    <p data-i18n="step1_desc">Enter the address, city, or Eircode of the property in Ireland.</p>
+                </div>
+                <div class="passo passo-divisor">
+                    <div class="passo-badge">02</div>
+                    <h3 data-i18n="step2_title">See real sales</h3>
+                    <p data-i18n="step2_desc">The system queries the official register and shows exact prices, dates, and locations.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-badge">03</div>
+                    <h3 data-i18n="step3_title">Decide with confidence</h3>
+                    <p data-i18n="step3_desc">Compare with similar properties on the same street and know if the asking price is fair.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="resultados" id="resultados" style="display:none;">
+        <div class="container">
+            <div class="result-header">
+                <div>
+                    <h2 class="result-title" data-i18n="results_for">Results for <span id="termo-busca"></span></h2>
+                    <p class="result-sub" id="contador"></p>
+                </div>
+                <button id="limpar-busca" class="btn btn-outline" data-i18n="clear_search">New search</button>
+            </div>
+            <div class="filtros">
+                <label class="filtro-label" data-i18n="sort_label">Sort by</label>
+                <select id="ordenar" class="select">
+                    <option value="data" data-i18n="sort_date">Most recent first</option>
+                    <option value="preco-desc" data-i18n="sort_price_desc">Highest price</option>
+                    <option value="preco-asc" data-i18n="sort_price_asc">Lowest price</option>
+                </select>
+            </div>
+            <div class="cards-grid" id="cards-grid"></div>
+        </div>
+    </section>
+
+    <!-- Paid Report -->
+    <section class="relatorio" id="relatorio">
+        <div class="container relatorio-container">
+            <div class="relatorio-texto">
+                <div class="relato-badge" data-i18n="report_badge">Detailed report</div>
+                <h2 class="relato-title" data-i18n="report_title">Want the complete picture of value?</h2>
+                <p class="relato-sub" data-i18n="report_sub">
+                    The search shows recent sales for free. The <strong>Complete Report</strong> turns this data into a valuation analysis you can take to an agent or bank.
+                </p>
+                <ul class="relato-lista">
+                    <li><span class="check">✓</span> <span data-i18n="report_item1">Complete sales history of the property and street</span></li>
+                    <li><span class="check">✓</span> <span data-i18n="report_item2">Comparison with similar properties in the county</span></li>
+                    <li><span class="check">✓</span> <span data-i18n="report_item3">Updated market value estimate</span></li>
+                    <li><span class="check">✓</span> <span data-i18n="report_item4">PDF export for bank or agent</span></li>
+                    <li><span class="check">✓</span> <span data-i18n="report_item5">Email alert when a new sale occurs on your street</span></li>
+                </ul>
+                <div class="preco-bloco">
+                    <span class="preco-antigo" data-i18n="report_old_price">€29</span>
+                    <span class="preco-atual" data-i18n="report_price">€9.90</span>
+                    <span class="preco-nota" data-i18n="report_note_price">one-time payment • no subscription</span>
+                </div>
+                <button id="comprar-relatorio" class="btn btn-primary btn-large btn-comprar" data-i18n="report_buy_btn">
+                    Buy Report - €9.90
+                </button>
+                <p class="relato-nota" data-i18n="report_disclaimer">Secure payment via Stripe. Report delivered by email within 5 minutes.</p>
+            </div>
+            <div class="relatorio-preview">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <div class="preview-tipo" data-i18n="preview_type">VALUATION REPORT</div>
+                        <div class="preview-data" data-i18n="preview_date">Generated on {{date}}</div>
+                    </div>
+                    <div class="preview-corpo">
+                        <div class="preview-linha">
+                            <span data-i18n="preview_property">Property</span>
+                            <strong>40 Hunters Hall, Ballycullen, Dublin 24</strong>
+                        </div>
+                        <div class="preview-linha">
+                            <span data-i18n="preview_last_sale">Last sale</span>
+                            <strong>€382.000</strong>
+                            <span class="preview-data-small">20/11/2026</span>
+                        </div>
+                        <div class="preview-linha">
+                            <span data-i18n="preview_eircode">Eircode</span>
+                            <strong>D24Y161</strong>
+                        </div>
+                        <div class="preview-linha">
+                            <span data-i18n="preview_type_prop">Type</span>
+                            <strong data-i18n="preview_type_value">House / Second-hand apartment</strong>
+                        </div>
+                        <div class="preview-divisor"></div>
+                        <div class="preview-linha destaque">
+                            <span data-i18n="preview_estimated">Estimated value today</span>
+                            <strong>€410.000 - €445.000</strong>
+                        </div>
+                        <div class="preview-metricas">
+                            <div class="metrica">
+                                <div class="metrica-valor">8</div>
+                                <div class="metrica-label" data-i18n="preview_sales_street">sales on street (12 months)</div>
+                            </div>
+                            <div class="metrica">
+                                <div class="metrica-valor">€4.200</div>
+                                <div class="metrica-label" data-i18n="preview_price_sqm">avg price per m²</div>
+                            </div>
+                            <div class="metrica">
+                                <div class="metrica-valor">+4.2%</div>
+                                <div class="metrica-label" data-i18n="preview_appreciation">annual appreciation</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-footer">
+                        <small data-i18n="preview_footer">Document generated from Property Price Register (PSRA) data</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="cta-card">
+            <div class="cta-texto">
+                <h2 data-i18n="cta_title">Ready to know the real value?</h2>
+                <p data-i18n="cta_sub">Search any address in Ireland for free. Pay only if you want the detailed report.</p>
+            </div>
+            <a href="#busca" class="btn btn-primary btn-large" data-i18n="cta_btn">Do a free search</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <div class="logo-mark">🏠</div>
+                    <div class="logo-text">
+                        <span class="logo-name">CasaIrlanda</span>
+                    </div>
+                </div>
+                <p class="footer-texto" data-i18n="footer_desc">Real property sale prices in Ireland, from official Property Price Register data.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_product">Product</h4>
+                <ul class="footer-links">
+                    <li><a href="#busca" data-i18n="footer_search">Search property</a></li>
+                    <li><a href="#relatorio" data-i18n="footer_report">Complete report</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_company">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#como-funciona" data-i18n="footer_how">How it works</a></li>
+                    <li><a href="#confianca" data-i18n="footer_trust">Why trust us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_legal">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="footer_terms">Terms of use</a></li>
+                    <li><a href="#" data-i18n="footer_privacy">Privacy</a></li>
+                    <li><a href="#" data-i18n="footer_sources">Data sources</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-disclaimer" data-i18n-html="footer_disclaimer"><strong>Disclaimer:</strong> Data from Ireland's Property Price Register (PSRA). This site is not affiliated with the Irish government. Values are historical and do not constitute professional valuation or investment advice.</p>
+            <p class="footer-copy" data-i18n="footer_copy">© 2026 CasaIrlanda. Free data from the Irish government.</p>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
