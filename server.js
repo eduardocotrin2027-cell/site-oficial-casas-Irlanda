@@ -20,7 +20,10 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors()); // permite requisições do frontend
 
-// Serve arquivos estáticos (index.html, style.css, script.js)
+// Serve arquivos estáticos da pasta public (páginas Eircode geradas, sitemap, robots)
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve arquivos estáticos da raiz (index.html, style.css, script.js, i18n.js)
 app.use(express.static(__dirname));
 
 const API_BASE = 'https://priceregister.civictech.ie/api/v1/residential/sales';
@@ -44,6 +47,15 @@ app.get('/api/sales', async (req, res) => {
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+// Serve sitemap e robots com content-type correto (evita que o fallback SPA os capture)
+app.get('/sitemap.xml', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'), { headers: { 'Content-Type': 'application/xml' } });
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'robots.txt'), { headers: { 'Content-Type': 'text/plain' } });
 });
 
 // Rota fallback: serve o index.html para qualquer caminho não-API (SPA-like)
