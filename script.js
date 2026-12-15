@@ -69,67 +69,72 @@ async function executarBusca() {
     }
 }
 
+function normalizarTexto(s) {
+    return String(s || '').toLowerCase()
+        .normalize('NFD').replace(/[̀-ͯ]/g, '') // remove acentos
+        .replace(/[^a-z0-9 ]/g, ' ')          // pontuação -> espaço
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function ehEircodeCompleto(termo) {
+    // Eircode completo: 3 chars (routing key) + 4 chars (unique identifier), ex: D24Y161
+    return /^[A-Za-z]\d{2}[A-Za-z0-9]{4}$/.test(termo.trim().replace(/\s+/g, ''));
+}
+
 async function buscarImoveis(termo) {
-    // Tenta buscar com filtro no servidor (se o API suportar)
-    const urls = [
-        `${API_BASE}?search=${encodeURIComponent(termo)}`,
-        `${API_BASE}?address=${encodeURIComponent(termo)}`,
-        `${API_BASE}?eircode=${encodeURIComponent(termo)}`,
-        `${API_BASE}?county=${encodeURIComponent(termo)}`,
-        API_BASE // fallback: busca geral e filtra no cliente
-    ];
+    // A API pública NÃO aceita filtros (search/eircode/etc são ignorados) e
+    // devolve apenas as ~250 vendas mais recentes (ordenadas por data desc).
+    // Por isso varremos as páginas via cursor e filtramos aqui no cliente.
+    // Limitar a ~20 páginas (5000 vendas recentes) cobre buscas comuns.
+    const MAX_PAGINAS = 20;
+    const tRaw = normalizarTexto(termo);
+    const tCompacto = tRaw.replace(/\s/g, '');
+    const eircodeCompleto = ehEircodeCompleto(termo);
+    const t = eircodeCompleto ? tCompacto : tRaw;
 
-    let dados = [];
+    let cursor = null;
+    const encontrados = [];
 
-    for (const url of urls) {
-        try {
-            const resposta = await fetch(url, {
-                headers: { 'Accept': 'application/json' },
-                mode: 'cors'
-            });
-            if (!resposta.ok) continue;
-            const json = await resposta.json();
-            const lista = json.data || json || [];
-            if (lista.length > 0) {
-                dados = lista;
-                break;
+    for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+        const qs = new URLSearchParams({ limit: '250' });
+        // ATENÇÃO: o parâmetro aceito pela API é "after", não "after_cursor"
+        // (testado em 2026-12-15: after_cursor é ignorado e devolve a 1ª página de novo)
+        if (cursor) qs.set('after', cursor);
+
+        const resposta = await fetch(`${API_BASE}?${qs}`, {
+            headers: { 'Accept': 'application/json' },
+            mode: 'cors'
+        });
+        if (!resposta.ok) break;
+
+        const json = await resposta.json();
+        const lista = json.data || [];
+        if (lista.length === 0) break;
+
+        for (const item of lista) {
+            const eircode = normalizarTexto(item.eircode).replace(/\s/g, '');
+            const address = normalizarTexto(item.address);
+            const county = normalizarTexto(item.county);
+            const desc = normalizarTexto(item.description_of_property || item.description);
+
+            let bateu;
+            if (eircodeCompleto) {
+                // Eircode completo: bate no eircode OU em qualquer palavra do endereço
+                bateu = eircode.includes(t) || address.split(' ').includes(t) ||
+                        county.split(' ').includes(t) || desc.split(' ').includes(t);
+            } else {
+                // Termo parcial (ex: D24): bate se qualquer token contém o termo
+                bateu = [eircode, address, county, desc].join(' ').includes(t);
             }
-        } catch (e) {
-            // Tenta próxima URL
-            continue;
+            if (bateu) encontrados.push(item);
         }
+
+        cursor = json.metadata && json.metadata.after_cursor;
+        if (!cursor) break;
     }
 
-    // Se não encontrou com filtro de servidor, busca geral + filtro cliente
-    if (dados.length === 0) {
-        try {
-            const resposta = await fetch(API_BASE, {
-                headers: { 'Accept': 'application/json' },
-                mode: 'cors'
-            });
-            if (resposta.ok) {
-                const json = await resposta.json();
-                dados = json.data || [];
-            }
-        } catch (e) {
-            // Ignora, dados permanece vazio
-        }
-    }
-
-    // Filtro no cliente por termo (endereço, condado, eircode, descrição)
-    const t = termo.toLowerCase();
-    const filtrados = dados.filter(item => {
-        const texto = [
-            item.address || '',
-            item.county || '',
-            item.eircode || '',
-            item.description_of_property || '',
-            item.description || ''
-        ].join(' ').toLowerCase();
-        return texto.includes(t);
-    });
-
-    return filtrados;
+    return encontrados;
 }
 
 function renderizarResultados(resultados, termo) {
