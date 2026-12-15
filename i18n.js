@@ -98,6 +98,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Enter an address, city or Eircode',
+            search_loading_title: 'Searching… please wait',
+            search_loading_desc: 'We scan the latest official sales from the Property Price Register. This usually takes a few seconds.',
             search_error_title: 'Error fetching data',
             search_error_desc: 'Could not query the price register at this moment. Please try again shortly.',
             address_not_informed: 'Address not informed',
@@ -212,6 +214,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Digite um endereço, cidade ou Eircode',
+            search_loading_title: 'Buscando… aguarde',
+            search_loading_desc: 'Estamos varrendo as vendas oficiais mais recentes do Property Price Register. Isso costuma levar alguns segundos.',
             search_error_title: 'Erro ao buscar dados',
             search_error_desc: 'Não foi possível consultar o registro de preços neste momento. Tente novamente em instantes.',
             address_not_informed: 'Endereço não informado',
@@ -325,6 +329,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Introduce una dirección, ciudad o Eircode',
+            search_loading_title: 'Buscando… espera',
+            search_loading_desc: 'Estamos revisando las ventas oficiales más recientes del Property Price Register. Esto suele tardar unos segundos.',
             search_error_title: 'Error al buscar datos',
             search_error_desc: 'No se pudo consultar el registro de precios en este momento. Inténtalo de nuevo en breve.',
             address_not_informed: 'Dirección no informada',
@@ -438,6 +444,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Entrez une adresse, ville ou Eircode',
+            search_loading_title: 'Recherche… veuillez patienter',
+            search_loading_desc: 'Nous parcourons les ventes officielles récentes du Property Price Register. Cela prend généralement quelques secondes.',
             search_error_title: 'Erreur lors de la recherche',
             search_error_desc: 'Impossible de consulter le registre des prix pour le moment. Réessayez dans un instant.',
             address_not_informed: 'Adresse non renseignée',
@@ -551,6 +559,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Geben Sie eine Adresse, Stadt oder Eircode ein',
+            search_loading_title: 'Suche… bitte warten',
+            search_loading_desc: 'Wir durchsuchen die neuesten offiziellen Verkäufe des Property Price Register. Das dauert in der Regel einige Sekunden.',
             search_error_title: 'Fehler bei der Suche',
             search_error_desc: 'Der Preisregister konnte momentan nicht abgefragt werden. Bitte versuchen Sie es in Kürze erneut.',
             address_not_informed: 'Adresse nicht angegeben',
@@ -664,6 +674,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Inserisci un indirizzo, città o Eircode',
+            search_loading_title: 'Ricerca… attendere prego',
+            search_loading_desc: 'Stiamo scorrendo le vendite ufficiali più recenti del Property Price Register. Di solito richiede alcuni secondi.',
             search_error_title: 'Errore durante la ricerca',
             search_error_desc: 'Impossibile consultare il registro dei prezzi al momento. Riprova tra breve.',
             address_not_informed: 'Indirizzo non specificato',
@@ -777,6 +789,8 @@ const I18N = {
 
             // Search messages
             search_empty_alert: 'Wpisz adres, miasto lub Eircode',
+            search_loading_title: 'Wyszukiwanie… proszę czekać',
+            search_loading_desc: 'Przeglądamy najnowsze oficjalne sprzedaże z Property Price Register. Zwykle trwa to kilka sekund.',
             search_error_title: 'Błąd wyszukiwania',
             search_error_desc: 'Nie można skonsultować rejestru cen w tej chwili. Spróbuj ponownie za chwilę.',
             address_not_informed: 'Adres nie podano',

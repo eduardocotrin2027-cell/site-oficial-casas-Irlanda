@@ -48,7 +48,13 @@ async function executarBusca() {
     // Estado de carregamento
     buscaBtn.innerHTML = '<span class="carregando"></span> ' + I18N.t('search_btn');
     buscaBtn.disabled = true;
-    cardsGrid.innerHTML = '';
+    cardsGrid.innerHTML = `
+        <div class="buscando">
+            <div class="buscando-spinner"></div>
+            <h3>${I18N.t('search_loading_title')}</h3>
+            <p>${I18N.t('search_loading_desc')}</p>
+        </div>
+    `;
     secaoResultados.style.display = 'block';
     termoBuscaEl.textContent = termo;
 
@@ -57,6 +63,7 @@ async function executarBusca() {
 
     try {
         const resultados = await buscarImoveis(termo);
+        cardsGrid.innerHTML = ''; // limpa o aviso de carregando
         renderizarResultados(resultados, termo);
         // Garante a rolagem mesmo se algo mudar a altura da página durante a busca
         secaoResultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
