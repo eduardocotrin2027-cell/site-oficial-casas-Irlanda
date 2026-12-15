@@ -52,9 +52,14 @@ async function executarBusca() {
     secaoResultados.style.display = 'block';
     termoBuscaEl.textContent = termo;
 
+    // Desce a tela até a seção de resultados logo ao clicar em Search
+    secaoResultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
     try {
         const resultados = await buscarImoveis(termo);
         renderizarResultados(resultados, termo);
+        // Garante a rolagem mesmo se algo mudar a altura da página durante a busca
+        secaoResultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (erro) {
         console.error(erro);
         cardsGrid.innerHTML = `
