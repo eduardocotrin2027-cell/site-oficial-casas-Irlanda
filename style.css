@@ -1155,7 +1155,74 @@ body {
     }
 }
 
-/* ===== Responsive ===== */
+/* ===== Newsletter ===== */
+.newsletter {
+    padding: 80px 0;
+    background: var(--cor-fundo-suave);
+}
+
+.newsletter-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-grande);
+    padding: 48px 32px;
+    box-shadow: var(--sombra);
+}
+
+.newsletter-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--cor-primaria);
+    margin-bottom: 12px;
+}
+
+.newsletter-card p {
+    font-size: 1rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.newsletter-form input {
+    padding: 14px 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    font-family: var(--fonte);
+    font-size: 1rem;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--cor-acento);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.newsletter-note {
+    font-size: 0.85rem;
+    margin-top: 8px;
+    min-height: 1.2em;
+}
+
+.newsletter-note.success {
+    color: var(--cor-sucesso);
+}
+
+.newsletter-note.error {
+    color: #dc2626;
+}
 @media (max-width: 980px) {
     .hero-grid {
         grid-template-columns: 1fr;

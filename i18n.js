@@ -105,6 +105,14 @@ const I18N = {
             address_not_informed: 'Address not informed',
             residential_property: 'Residential property',
             search_lead_alert: 'Enter an Eircode to capture the lead',
+            newsletter_title: 'Get price alerts for your Eircode',
+            newsletter_desc: 'Enter your email and Eircode (e.g. D24Y161) and we\'ll notify you when a new sale is registered on your street.',
+            newsletter_placeholder_email: 'your@email.com',
+            newsletter_placeholder_eircode: 'Eircode (e.g. D24Y161)',
+            newsletter_btn: 'Subscribe',
+            newsletter_note: 'We\'ll notify you when a new sale occurs on your street',
+            newsletter_success: 'Success! We\'ll notify you when a new sale occurs on your street.',
+            newsletter_error: 'There was an error. Please try again.',
 
             // Report section
             report_badge: 'Detailed report',

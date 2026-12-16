@@ -43,34 +43,8 @@ document.getElementById('capturar-lead').addEventListener('click', async () => {
         alert('Erro ao cadastrar lead');
     }
 });
-});
 
 buscaBtn.addEventListener('click', executarBusca);
-document.getElementById('capturar-lead').addEventListener('click', () => {
-    const eircode = buscaInput.value.trim().toUpperCase();
-    if (!eircode) {
-        alert('Digite um Eircode para capturar o lead');
-        return;
-    }
-    const email = prompt('Digite seu e-mail:');
-    const nome = prompt('Digite seu nome:') || eircode;
-    if (!email) {
-        alert('Email é obrigatório');
-        return;
-    }
-
-    const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, eircode, nome })
-    });
-
-    if (response.ok) {
-        alert('Lead cadastrado com sucesso!');
-    } else {
-        alert('Erro ao cadastrar lead');
-    }
-});
 buscaInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') executarBusca();
 });
@@ -78,6 +52,162 @@ limparBtn.addEventListener('click', () => {
     secaoResultados.style.display = 'none';
     buscaInput.value = '';
     cardsGrid.innerHTML = '';
+});
+
+// Newsletter signup handler
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterEmail = document.getElementById('newsletter-email');
+const newsletterEircode = document.getElementById('newsletter-eircode');
+const newsletterBtn = document.getElementById('newsletter-btn');
+const newsletterMsg = document.getElementById('newsletter-msg');
+
+newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.value.trim();
+    const eircode = newsletterEircode.value.trim().toUpperCase();
+
+    if (!email || !eircode) {
+        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.classList.remove('success', 'error');
+        newsletterMsg.classList.add('error');
+        return;
+    }
+
+    newsletterMsg.textContent = newsletter_msg;
+    newsletterMsg.classList.remove('success', 'error');
+    newsletterBtn.disabled = true;
+
+    try {
+        const response = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                eircode: eircode,
+                nome: eircode
+            })
+        });
+
+        if (response.ok) {
+            newsletterMsg.textContent = newsletter_success;
+            newsletterMsg.classList.remove('error');
+            newsletterMsg.classList.add('success');
+        } else {
+            newsletterMsg.textContent = newsletter_error;
+            newsletterMsg.classList.remove('success');
+            newsletterMsg.classList.add('error');
+        }
+    } catch (err) {
+        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.classList.remove('success');
+        newsletterMsg.classList.add('error');
+    } finally {
+        newsletterBtn.disabled = false;
+    }
+});
+
+// Newsletter signup handler
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterEmail = document.getElementById('newsletter-email');
+const newsletterEircode = document.getElementById('newsletter-eircode');
+const newsletterBtn = document.getElementById('newsletter-btn');
+const newsletterMsg = document.getElementById('newsletter-msg');
+
+newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.value.trim();
+    const eircode = newsletterEircode.value.trim().toUpperCase();
+
+    if (!email || !eircode) {
+        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.classList.remove('success', 'error');
+        newsletterMsg.classList.add('error');
+        return;
+    }
+
+    newsletterMsg.textContent = newsletter_msg;
+    newsletterMsg.classList.remove('success', 'error');
+    newsletterBtn.disabled = true;
+
+    try {
+        const response = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                eircode: eircode,
+                nome: eircode
+            })
+        });
+
+        if (response.ok) {
+            newsletterMsg.textContent = newsletter_success;
+            newsletterMsg.classList.remove('error');
+            newsletterMsg.classList.add('success');
+        } else {
+            newsletterMsg.textContent = newsletter_error;
+            newsletterMsg.classList.remove('success');
+            newsletterMsg.classList.add('error');
+        }
+    } catch (err) {
+        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.classList.remove('success');
+        newsletterMsg.classList.add('error');
+    } finally {
+        newsletterBtn.disabled = false;
+    }
+});
+
+// Newsletter signup handler
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterEmail = document.getElementById('newsletter-email');
+const newsletterEircode = document.getElementById('newsletter-eircode');
+const newsletterBtn = document.getElementById('newsletter-btn');
+const newsletterMsg = document.getElementById('newsletter-msg');
+
+newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.value.trim();
+    const eircode = newsletterEircode.value.trim().toUpperCase();
+
+    if (!email || !eircode) {
+        newsletterMsg.textContent = newsletterMsg.error;
+        newsletterMsg.classList.remove('success', 'error');
+        newsletterMsg.classList.add('error');
+        return;
+    }
+
+    newsletterMsg.textContent = newsletter_msg;
+    newsletterMsg.classList.remove('success', 'error');
+    newsletterBtn.disabled = true;
+
+    try {
+        const response = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                eircode: eircode,
+                nome: eircode
+            })
+        });
+
+        if (response.ok) {
+            newsletterMsg.textContent = newsletter_success;
+            newsletterMsg.classList.remove('error');
+            newsletterMsg.classList.add('success');
+        } else {
+            newsletterMsg.textContent = newsletter_error;
+            newsletterMsg.classList.remove('success');
+            newsletterMsg.classList.add('error');
+        }
+    } catch (err) {
+        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.classList.remove('success');
+        newsletterMsg.classList.add('error');
+    } finally {
+        newsletterBtn.disabled = false;
+    }
 });
 ordenarSelect.addEventListener('change', () => {
     // Re-aplica ordenação nos cards já renderizados (simples)
