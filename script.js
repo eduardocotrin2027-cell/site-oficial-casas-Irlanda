@@ -67,13 +67,13 @@ newsletterForm.addEventListener('submit', async (e) => {
     const eircode = newsletterEircode.value.trim().toUpperCase();
 
     if (!email || !eircode) {
-        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.textContent = I18N.t('newsletter_error');
         newsletterMsg.classList.remove('success', 'error');
         newsletterMsg.classList.add('error');
         return;
     }
 
-    newsletterMsg.textContent = newsletter_msg;
+    newsletterMsg.textContent = I18N.t('newsletter_note');
     newsletterMsg.classList.remove('success', 'error');
     newsletterBtn.disabled = true;
 
@@ -81,24 +81,20 @@ newsletterForm.addEventListener('submit', async (e) => {
         const response = await fetch('/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                email: email,
-                eircode: eircode,
-                nome: eircode
-            })
+            body: JSON.stringify({ email, eircode, nome: eircode })
         });
 
         if (response.ok) {
-            newsletterMsg.textContent = newsletter_success;
+            newsletterMsg.textContent = I18N.t('newsletter_success');
             newsletterMsg.classList.remove('error');
             newsletterMsg.classList.add('success');
         } else {
-            newsletterMsg.textContent = newsletter_error;
+            newsletterMsg.textContent = I18N.t('newsletter_error');
             newsletterMsg.classList.remove('success');
             newsletterMsg.classList.add('error');
         }
     } catch (err) {
-        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.textContent = I18N.t('newsletter_error');
         newsletterMsg.classList.remove('success');
         newsletterMsg.classList.add('error');
     } finally {
@@ -119,13 +115,13 @@ newsletterForm.addEventListener('submit', async (e) => {
     const eircode = newsletterEircode.value.trim().toUpperCase();
 
     if (!email || !eircode) {
-        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.textContent = I18N.t('newsletter_error');
         newsletterMsg.classList.remove('success', 'error');
         newsletterMsg.classList.add('error');
         return;
     }
 
-    newsletterMsg.textContent = newsletter_msg;
+    newsletterMsg.textContent = I18N.t('newsletter_note');
     newsletterMsg.classList.remove('success', 'error');
     newsletterBtn.disabled = true;
 
@@ -133,24 +129,20 @@ newsletterForm.addEventListener('submit', async (e) => {
         const response = await fetch('/api/leads', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                email: email,
-                eircode: eircode,
-                nome: eircode
-            })
+            body: JSON.stringify({ email, eircode, nome: eircode })
         });
 
         if (response.ok) {
-            newsletterMsg.textContent = newsletter_success;
+            newsletterMsg.textContent = I18N.t('newsletter_success');
             newsletterMsg.classList.remove('error');
             newsletterMsg.classList.add('success');
         } else {
-            newsletterMsg.textContent = newsletter_error;
+            newsletterMsg.textContent = I18N.t('newsletter_error');
             newsletterMsg.classList.remove('success');
             newsletterMsg.classList.add('error');
         }
     } catch (err) {
-        newsletterMsg.textContent = newsletter_error;
+        newsletterMsg.textContent = I18N.t('newsletter_error');
         newsletterMsg.classList.remove('success');
         newsletterMsg.classList.add('error');
     } finally {
