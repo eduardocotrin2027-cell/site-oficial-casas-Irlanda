@@ -28,6 +28,35 @@ app.use(express.static(__dirname));
 
 const API_BASE = 'https://priceregister.civictech.ie/api/v1/residential/sales';
 
+// Armazenamento simples de leads (em memória - para produção usar banco de dados)
+const leads = [];
+
+app.get('/api/leads', async (req, res) => {
+  try {
+    res.json({ status: 'ok', count: leads.length });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/leads', express.json(), async (req, res) => {
+  try {
+    const { email, eircode, nome } = req.body;
+    if (!email || !eircode) {
+      return res.status(400).json({ error: 'email e eircode são obrigatórios' });
+    }
+    leads.push({
+      email,
+      eircode: eircode.toUpperCase().replace(/\s/g, ''),
+      nome: nome || '',
+      createdAt: new Date().toISOString()
+    });
+    res.json({ status: 'ok', message: 'Lead cadastrado com sucesso' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get('/api/sales', async (req, res) => {
   try {
     const params = new URLSearchParams(req.query).toString();

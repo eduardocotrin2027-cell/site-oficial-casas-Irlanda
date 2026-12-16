@@ -19,7 +19,58 @@ document.querySelectorAll('.hint-chip').forEach(chip => {
     });
 });
 
+// Captura de leads (e-mails) - adicionado
+document.getElementById('capturar-lead').addEventListener('click', async () => {
+    const eircode = buscaInput.value.trim().toUpperCase();
+    if (!eircode) {
+        alert('Digite um Eircode para capturar o lead');
+        return;
+    }
+
+    const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: prompt('Digite seu e-mail:'),
+            eircode: eircode,
+            nome: prompt('Digite seu nome:') || eircode
+        })
+    });
+
+    if (response.ok) {
+        alert('Lead cadastrado com sucesso!');
+    } else {
+        alert('Erro ao cadastrar lead');
+    }
+});
+});
+
 buscaBtn.addEventListener('click', executarBusca);
+document.getElementById('capturar-lead').addEventListener('click', () => {
+    const eircode = buscaInput.value.trim().toUpperCase();
+    if (!eircode) {
+        alert('Digite um Eircode para capturar o lead');
+        return;
+    }
+    const email = prompt('Digite seu e-mail:');
+    const nome = prompt('Digite seu nome:') || eircode;
+    if (!email) {
+        alert('Email é obrigatório');
+        return;
+    }
+
+    const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, eircode, nome })
+    });
+
+    if (response.ok) {
+        alert('Lead cadastrado com sucesso!');
+    } else {
+        alert('Erro ao cadastrar lead');
+    }
+});
 buscaInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') executarBusca();
 });

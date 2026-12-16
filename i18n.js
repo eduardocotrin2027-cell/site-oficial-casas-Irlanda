@@ -104,6 +104,7 @@ const I18N = {
             search_error_desc: 'Could not query the price register at this moment. Please try again shortly.',
             address_not_informed: 'Address not informed',
             residential_property: 'Residential property',
+            search_lead_alert: 'Enter an Eircode to capture the lead',
 
             // Report section
             report_badge: 'Detailed report',
