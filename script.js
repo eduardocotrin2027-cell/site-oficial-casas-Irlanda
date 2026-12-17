@@ -54,6 +54,9 @@ if (comprarBtn) {
     comprarBtn.addEventListener('click', async () => {
         const originalText = comprarBtn.innerHTML;
         try {
+            if (typeof Stripe === 'undefined') {
+                throw new Error('Stripe library not loaded. Please refresh the page.');
+            }
             comprarBtn.disabled = true;
             comprarBtn.innerHTML = '<span class="carregando"></span> ' + I18N.t('report_buy_btn');
 
