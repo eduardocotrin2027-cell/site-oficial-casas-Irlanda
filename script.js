@@ -51,8 +51,13 @@ if (ordenarSelect) {
 }
 
 if (comprarBtn) {
-    comprarBtn.addEventListener('click', () => {
-        alert(I18N.t('report_disclaimer') + '\n\n' + I18N.t('report_price') + ' ' + I18N.t('report_note_price'));
+    comprarBtn.addEventListener('click', async () => {
+        const response = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+        });
+        const session = await response.json();
+        const stripe = Stripe('pk_live_51UFwWdK9s9XmyqnlE7FG7bhCKPdJPGS2Q29MQymZiYriv9wild7up0E7dWsU2f0m0j49PzHWg4Ds6yfIiSw9I46d00uTpjfvJX');
+        await stripe.redirectToCheckout({ sessionId: session.id });
     });
 }
 

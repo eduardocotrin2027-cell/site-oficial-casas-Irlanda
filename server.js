@@ -14,6 +14,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const fetch = require('node-fetch');
+const stripe = require('stripe')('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');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -52,6 +53,32 @@ app.post('/api/leads', express.json(), async (req, res) => {
       createdAt: new Date().toISOString()
     });
     res.json({ status: 'ok', message: 'Lead cadastrado com sucesso' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Stripe Checkout Session
+app.post('/api/create-checkout-session', express.json(), async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      line_items: [{
+        price_data: {
+          currency: 'eur',
+          product_data: {
+            name: 'Houses Ireland - Complete Property Valuation Report',
+            description: 'Complete sales history, comparable properties, and market valuation.'
+          },
+          unit_amount: 990, // €9.90
+        },
+        quantity: 1,
+      }],
+      mode: 'payment',
+      success_url: 'https://housesireland.onrender.com/?success=true',
+      cancel_url: 'https://housesireland.onrender.com/?canceled=true',
+    });
+    res.json({ id: session.id });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
