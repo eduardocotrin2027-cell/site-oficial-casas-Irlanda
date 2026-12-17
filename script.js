@@ -52,12 +52,36 @@ if (ordenarSelect) {
 
 if (comprarBtn) {
     comprarBtn.addEventListener('click', async () => {
-        const response = await fetch('/api/create-checkout-session', {
-            method: 'POST',
-        });
-        const session = await response.json();
-        const stripe = Stripe('pk_live_51UFwWdK9s9XmyqnlE7FG7bhCKPdJPGS2Q29MQymZiYriv9wild7up0E7dWsU2f0m0j49PzHWg4Ds6yfIiSw9I46d00uTpjfvJX');
-        await stripe.redirectToCheckout({ sessionId: session.id });
+        const originalText = comprarBtn.innerHTML;
+        try {
+            comprarBtn.disabled = true;
+            comprarBtn.innerHTML = '<span class="carregando"></span> ' + I18N.t('report_buy_btn');
+
+            const response = await fetch('/api/create-checkout-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            const session = await response.json();
+
+            if (!response.ok || !session.id) {
+                alert('Checkout Error: ' + (session.error || 'Could not initiate Stripe checkout. Please try again.'));
+                return;
+            }
+
+            const stripe = Stripe('pk_live_51UFwWdK9s9XmyqnlE7FG7bhCKPdJPGS2Q29MQymZiYriv9wild7up0E7dWsU2f0m0j49PzHWg4Ds6yfIiSw9I46d00uTpjfvJX');
+            const result = await stripe.redirectToCheckout({ sessionId: session.id });
+
+            if (result.error) {
+                alert(result.error.message);
+            }
+        } catch (err) {
+            console.error('Stripe error:', err);
+            alert('Error connecting to payment gateway: ' + err.message);
+        } finally {
+            comprarBtn.disabled = false;
+            comprarBtn.innerHTML = originalText;
+        }
     });
 }
 
