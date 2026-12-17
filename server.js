@@ -14,7 +14,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const fetch = require('node-fetch');
-const stripe = require('stripe')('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');
+const stripe = require('stripe')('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');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
